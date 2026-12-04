@@ -23,11 +23,16 @@
   `/api/orders/payment_config`.
 - **REA/JADX verification**: 8.2.2 has 5,312 plugin classes, 573 resources,
   50 components, 28 runtime plugins and 116 Flutter asset files; the base split
-  has no `libapp.so`. See `../REA_VERIFICATION.md`.
+  has no `libapp.so`. The live universal APK carries 8.2.3 with 5,390 classes,
+  1,016 resources, 50 components and the same v2 signer certificate.
+  See `../REA_VERIFICATION.md`.
+- **legacy8 modules**: 8 reusable feature modules for novels, JAMB brochure,
+  lesson notes, video lessons, store, marketplace, connect and dashboard. Each
+  module owns its models, repository, screens and route names.
 - **No secrets/assets committed**: no APK, database, question bank, images,
   payment keys, Firebase config or AI keys.
 
-Current count: **52 Dart files, ~9,000 lines** (plus the older Java app).
+Current count: **63 Dart files, ~11,900 lines** (plus the older Java app).
 
 ## What could not be run here
 

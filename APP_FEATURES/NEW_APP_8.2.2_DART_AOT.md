@@ -1,4 +1,4 @@
-# MySchool 8.2.2 — Dart AOT evidence
+# MySchool 8.2.2 / 8.2.3 — Dart AOT evidence
 
 **Source APK:** `C:\Users\HP\Downloads\myschool-live.apk`
 **SHA-256:** `e5adf8b9ccb0c95dec616bcc9b44c2f00697cc8ed512a43ff19ecdc76bc7a68d`
@@ -6,12 +6,14 @@
 **Dart package:** `package:my_school/`
 **Snapshot hash (all ABIs):** `78da37fed6bf1489361a312568249f3f`
 
-REA/JADX found **1,664,7088-byte arm64-v8a `libapp.so`** containing:
+REA/JADX found **16,647,088-byte arm64-v8a `libapp.so`** containing:
 - `_kDartIsolateSnapshotData` (6.4 MB)
 - `_kDartIsolateSnapshotInstructions` (10.1 MB)
 - 2,821 `package:*` URIs and 46,663 printable strings
 
-This is the exact 8.2.2 build from the live download URL, not the base split.
+This is the exact live download from `https://myschool.ng/downloads/myschool.apk`.
+REA reads it as **8.2.3 (code 85)**; the endpoint/route set is the same
+8.2.2-era contract used throughout this document.
 
 ---
 

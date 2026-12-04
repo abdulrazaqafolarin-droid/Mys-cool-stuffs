@@ -81,13 +81,17 @@ Files:
 ============================================================================================
   NEW APP ANALYSIS - MySchool 8.2.2 (Flutter)
 ============================================================================================
-Target            : Myschool.apk (base split), com.myschool.cbt 8.2.2 (84), Flutter,
+Target            : Myschool.apk (base split, 8.2.2 / 84) + myschool-live.apk
+                    (universal, 8.2.3 / 85), com.myschool.cbt, Flutter,
                     minSdk 24 / targetSdk 36
 Feature inventory : APP_FEATURES\NEW_VERSION_FEATURES.md
 Upgrade report    : APP_FEATURES\NEW_APP_8.2.2_UPGRADES.md
+Dart AOT evidence : APP_FEATURES\NEW_APP_8.2.2_DART_AOT.md
 REA verification  : APP_FEATURES\REA_VERIFICATION.md
-  - exact JADX checks: 5,312 classes, 573 resources, 50 components, 28 runtime
-    plugins, 116 Flutter assets, v2+v3 signatures, no libapp.so in base split
+  - base split: 5,312 classes, 573 resources, 50 components, 28 runtime
+    plugins, 116 Flutter assets, v2+v3 signatures, no libapp.so
+  - live universal APK: 5,390 classes, 1,016 resources, 50 components,
+    v2 signature, libapp.so present in all three ABIs
   - old APK: 2,136 classes, 30 activities, v1-only debug certificate; same
     package but different signer, so the supplied old install cannot update in place
   - 14 upgrade groups: FCM push, Google/Apple sign-in + biometrics, Play Billing 8 /
@@ -101,6 +105,9 @@ Full Flutter app  : APP_FEATURES\new-app-full\   (Flutter, demo mode default)
     study + syllabus + calculator, News & Updates + article reader, notifications,
     video lessons, documents, payments, chat, leaderboard, AI tutor, FAQ,
     brochure/contact/services, profile/settings, dark mode
+  - legacy8\ : 8 reusable feature modules (novels, JAMB brochure, lesson notes,
+    video lessons, store, marketplace, connect, dashboard) with models,
+    repositories, screens and recovered route names
   - exact Dart source is unavailable; this is an evidence-based reconstruction
   - external providers (FCM, OAuth, billing, AI, live chat) are adapter points
 UI kit            : APP_FEATURES\new-app-ui-kit\   (original smaller kit)
@@ -113,6 +120,6 @@ Evidence          : APP_FEATURES\EVIDENCE\new_app_8.2.2\
     excluded from the published repository)
   - APK_SHA256.txt : source APK fingerprint
 Note              : the base split has no lib/arm64-v8a/libapp.so, so exact Dart source is
-                    not recoverable from it; the UI kit is an evidence-based reconstruction
-                    (see report section 6 for the universal/ABI-split recovery path)
+                    not recoverable from it; the live universal APK does contain libapp.so
+                    and its string pool is the evidence source for the legacy8 modules
 ============================================================================================

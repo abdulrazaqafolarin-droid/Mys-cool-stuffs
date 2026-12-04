@@ -140,6 +140,7 @@ lib/
     faq/                    FAQ / Q&A
     info/                   brochure, contact, services
     profile/                profile, edit profile, settings
+    legacy8/                reusable 8.2.2/8.2.3 feature modules
   models/news_item.dart     tolerant CMS feed model
   data/news_repository.dart live + demo news APIs
   notifications/            in-app notification store + FCM normaliser
@@ -180,12 +181,15 @@ and the exact `AppConstants` extraction in `../REA_VERIFICATION.md`.
 
 ## Validation status
 
-- Dart SDK 3.5.4 parsed all 52 files with `dart format`; no syntax errors.
+- Dart SDK 3.5.4 parsed all 63 Dart files with `dart format`; no syntax errors.
 - `dart analyze` on the pure Dart exam/auth models, engine and repository:
   **No issues found**.
 - All local imports resolve; no unbalanced files.
 - The workspace has no Flutter SDK (disk constrained), so `flutter analyze`
   has not been run here. Run `flutter pub get` and `flutter analyze` on a
   machine with the Flutter SDK before shipping.
+- The `legacy8/` reusable modules mirror the 8.2.2/8.2.3 routes and endpoints
+  recovered from the live APK; see `lib/features/legacy8/README.md` and
+  `../NEW_APP_8.2.2_DART_AOT.md`.
 - The older 53-feature Java implementation is compiled separately:
   `../reusable-app/` (68 sources → 221 classes).
