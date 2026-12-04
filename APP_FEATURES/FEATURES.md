@@ -310,3 +310,16 @@ The APK ships a 13 MB SQLite database (`assets/Myschool_question_db_2.db`) with 
 * No payment SDK is embedded: payments are completed on the provider's hosted page (Paystack, VoguePay, Cashenvoy) inside Chrome or a WebView.
 * No offline exam-result queue: `PostExamResultTask` posts only when the user taps the button and the account is activated.
 * The app targets API 26 and uses legacy `android.support.*`; the reusable code uses only framework APIs so it works on modern AndroidX projects without migration.
+
+---
+
+## 4. New 8.2.2 feature implementation
+
+The newer Flutter feature set is implemented separately in
+`APP_FEATURES/new-app-full/` (52 Dart files): login/activation, dashboard, five
+simulators, study/syllabus/calculator, News & Updates, notifications, video,
+documents, payments, chat, leaderboard, AI tutor, FAQ, brochure/contact and
+profile/settings. External services (FCM, OAuth, Play Billing, gateways,
+biometrics, AI) are adapter points that require the user's own credentials.
+See `APP_FEATURES/NEW_VERSION_FEATURES.md` and
+`APP_FEATURES/new-app-full/README.md`.

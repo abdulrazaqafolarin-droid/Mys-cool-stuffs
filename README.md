@@ -1,102 +1,122 @@
-# MySchool — feature reimplementation & UI reconstruction
+# MySchool '19 PRO APK - Reverse Engineering Analysis
 
-Evidence-based reimplementation of the feature set of the **MySchool CBT** Android app
-(`com.myschool.cbt`), plus a reconstructed **Flutter UI kit** for the newer 8.2.2 redesign.
+## Overview
+Reverse engineering analysis of the MySchool '19 PRO Android application (package: `com.myschool.cbt`, version 4.0.2, API level 11-26).
 
-This repository contains **code and documentation only**. It does not redistribute the original
-APK, question bank, exam images, screenshots, or any other proprietary content.
+## Analysis Results
+
+### Package Information
+- **Package Name**: `com.myschool.cbt`
+- **Version Code**: 19
+- **Version Name**: 4.0.2
+- **Min SDK**: 11 (Android 3.0 Honeycomb)
+- **Target SDK**: 26 (Android 8.0 Oreo)
+
+### Activities (30 total)
+The application contains 30 activities organized under the `com.myschool.activities` namespace, with a sub-package `com.myschool.pm` for messaging-related activities.
+
+Key activities include:
+- `SplashScreenActivity` - Main entry point
+- `LoginActivity` / `RegisterActivity` - Authentication
+- `DashboardActivity` - Main application dashboard
+- `ExamActivity` and variants - Examination functionality
+- `AccountActivity` / `EditProfileActivity` - User profile management
+- `SelectSubjectActivity` - Subject selection
+- `ExamIndexActivity` / `CustomExamActivity` - Exam management
+
+### Permissions (6 total)
+The application requests 6 dangerous permissions:
+1. `android.permission.GET_ACCOUNTS`
+2. `android.permission.INTERNET`
+3. `android.permission.ACCESS_NETWORK_STATE`
+4. `android.permission.CALL_PHONE`
+5. `android.permission.READ_CONTACTS`
+6. `android.permission.READ_PROFILE`
+
+### Services and Receivers
+- **Services**: 0 declared
+- **Receivers**: 0 declared
+
+All functionality appears to be activity-based with no background services or broadcast receivers.
+
+### Directory Structure
+The analysis output is organized in `/c/Users/HP/Downloads/MySchool_ReverseEngineered/`:
+- `AndroidManifest.info` - General manifest information
+- `activities.txt` - Full list of 30 activities with categories
+- `activity_launch_modes.txt` - Launch mode configuration for each activity
+- `permissions.txt` - All 6 requested permissions with usage analysis
+- `services.txt` - Service declaration status (none found)
+- `receivers.txt` - Receiver declaration status (none found)
+- `packages.txt` - Package structure hierarchy
+- `README.md` - This file
+
+### Tools Used
+- **androguard** Python library for APK analysis
+- Custom analysis script: `analyze_apk.py`
+
+### Notes
+- Target SDK 26 indicates compatibility with Android 8.0 and below
+- Min SDK 11 indicates support since Android 3.0
+- No services or receivers declared suggests a relatively simple app architecture
+- The `pm` package activities suggest private messaging/chat functionality
+---
+
+## Complete feature export + reusable code (latest)
+
+The full feature analysis and a dependency-free reusable Android implementation now live in:
+
+- **`APP_FEATURES/FEATURES.md`** — all 53 features with the original classes/methods and evidence.
+- **`APP_FEATURES/API_CONTRACT.md`** — every recovered endpoint, parameter and response shape.
+- **`APP_FEATURES/EVIDENCE/`** — 139 decompiled class/method sources, class/method index, exact SQLite schema.
+- **`APP_FEATURES/reusable-app/`** — buildable Android project containing:
+  - `core/` — config, HTTP client, session, device ID, validation, local notifications, web viewer,
+  - `db/` — bundled 45,938-question SQLite bank + DAOs,
+  - `model/` — user, subject, question, exam, news, event, message, order,
+  - `feature/` — auth, activation, profile, question sync, exam, scoring, study, syllabus,
+    news/events, notifications (PM badge + FAQ toggle + local alerts), private messaging,
+    payments, FAQ, ranking, brochure, contact, services, settings, images, calculator,
+  - `ui/` — working Login, Register, Dashboard, Exam setup/custom/runner/result/review,
+    Study, News, Inbox, Ranking, Syllabus, FAQ, Brochure, Payment, Services, Contact,
+    Settings and Profile screens,
+  - `app/src/main/assets/Myschool_question_db_2.db` and `exam_images/` (all 2,709 images),
+  - Gradle build files and a full `AndroidManifest.xml`.
+
+The new work is additive: the earlier question, image, syllabus and JAMB package exports in
+`By_Subject/`, `By_Exam_Body/`, `JAMB/`, `New_Questions/`, `SYLLABUS/` and `exam_images/` were
+left untouched.
 
 ---
 
-## What is here
+## New app (8.2.2) — upgrades, News & Updates and UI/UX
 
-```
-APP_FEATURES/
-├── FEATURES.md                    53-feature catalogue (old native app, v4.0.2)
-├── API_CONTRACT.md                recovered endpoints, parameters and response shapes
-├── NEW_VERSION_FEATURES.md        full feature inventory of the Flutter 8.2.2 app
-├── NEW_APP_8.2.2_UPGRADES.md      14 upgrade groups + News & Updates deep dive + UI/UX specs
-├── reusable-app/                  dependency-free Java implementation (Android SDK + org.json + SQLite)
-└── new-app-ui-kit/                Flutter reconstruction: design tokens, news/updates, notifications
-```
+The newer `Myschool.apk` (`com.myschool.cbt` **8.2.2 / code 84**, Flutter, minSdk 24 / target 36)
+was analysed as a Play base split. See:
 
-### Old app — `reusable-app/`
+- **`APP_FEATURES/NEW_VERSION_FEATURES.md`** — durable one-page inventory of every
+  new-version feature, what is implemented, and where the evidence lives.
+- **`APP_FEATURES/NEW_APP_8.2.2_UPGRADES.md`** — 14 upgrade groups (FCM push, Google/Apple
+  sign-in, Play Billing + Google Pay + Flutterwave + Paystack, video lessons, five simulators,
+  AI entry point, leaderboard/badges, News & Updates, math rendering, offline drift DB, dark
+  mode), a News & Updates deep dive, a full UI/UX component/style inventory, and an evidence
+  index.
+- **`APP_FEATURES/new-app-full/`** — the reusable Flutter app (52 Dart files, ~9,000 lines):
+  login/registration/activation, dashboard, five exam simulators with timer/palette/review,
+  study + syllabus + calculator, News & Updates and article reader, notification centre,
+  video lessons, documents, payments entry points, community chat, leaderboard,
+  AI tutor, FAQ, brochure/contact/services and profile/settings. Demo mode is the default;
+  external providers are adapter points. Run with `flutter run` or
+  `flutter run --dart-define=DEMO=false` for the live API.
+- **`APP_FEATURES/new-app-ui-kit/`** — the original, smaller UI kit kept for reference
+  (design tokens, news feeds, article WebView, notification centre and dashboard components).
+- **`APP_FEATURES/EVIDENCE/new_app_8.2.2/`** — package inventory JSON, the 250-package Dart
+  list, bundled screenshots (`screen1..4`), news/event art and simulator icons, plus a
+  permanent `raw/` copy of the APK extraction (`classes.dex`, `resources.arsc`, `NOTICES.txt`,
+  `assets/`) and `APK_SHA256.txt`.
 
-Java 8, `minSdk 21`, `targetSdk 34`, programmatic UI (no XML layouts), no Retrofit/Gson/Room/
-AndroidX. It covers the 53 features catalogued in `FEATURES.md`: auth, activation, exams,
-scoring/ranking, study, syllabus, news/events, notifications, private messaging, FAQ, profile,
-payments, brochure/contact/services, sync, calculator, settings and the local question bank.
+Limitation: the base split has **no `lib/arm64-v8a/libapp.so`** (the Dart AOT snapshot), so the
+exact Dart source is not recoverable from it; the Flutter app is an evidence-based
+reconstruction. See §6 of the upgrade document for how to recover the real Dart code from a
+universal APK or the device's ABI split. Features that require third-party credentials
+(FCM, OAuth, Play Billing, gateways, biometrics, AI) ship as clearly marked adapter points,
+not fake integrations.
 
-Compiled during development: **68 sources → 221 classes, exit 0**.
-
-### New app — `new-app-ui-kit/`
-
-Flutter reconstruction of the 8.2.2 look and the News & Updates flow:
-
-- Material 3 light/dark design tokens (`lib/design/app_theme.dart`)
-- News & Updates feed with All / News / Events tabs
-- Article reader (WebView, `view_source=mobile`) and share
-- Notification centre + FCM payload normaliser
-- Dashboard cards: performance chart, score/JAMB badges, leaderboard, feature/simulator tiles
-- Shimmer skeletons, empty and error states
-- Blog/events API client with cache and tolerant JSON parsing
-
-Validated with Dart 3.14.2: all 22 Dart files parse (0 syntax errors); models and data layer pass
-`dart analyze`. See `new-app-ui-kit/VALIDATION.md`.
-
----
-
-## What is **not** in this repository
-
-The following are intentionally excluded because they are proprietary content and/or very large:
-
-- the original APKs (`MySchool  '19 PRO.apk`, `Myschool.apk`)
-- `classes.dex`, `resources.arsc`, raw Flutter assets and other APK extracts
-- the 13 MB SQLite question bank and 2,709 exam images
-- recovered question exports (45,938 old / 70,795 new / 71,467 merged), AI explanations,
-  syllabus and JAMB packages
-- bundled screenshots and app artwork
-
-`reusable-app` expects the question bank and images under
-`app/src/main/assets/` (`Myschool_question_db_2.db`, `exam_images/…`). Supply your own
-licensed copy locally; without them the non-exam screens still build and run, but exam/study
-content will be empty.
-
----
-
-## Build
-
-### Java app
-
-Requirements: JDK 17+, Android SDK 34.
-
-```bash
-cd APP_FEATURES/reusable-app
-gradle wrapper --gradle-version 8.7
-./gradlew assembleDebug
-```
-
-Full setup, manifest registration and API configuration are in
-`APP_FEATURES/reusable-app/README.md`.
-
-### Flutter kit
-
-Requirements: Flutter 3.19+.
-
-```bash
-cd APP_FEATURES/new-app-ui-kit
-flutter pub get
-flutter run
-```
-
-Demo data loads by default; `flutter run --dart-define=DEMO=false` uses the live API.
-
----
-
-## Scope and disclaimer
-
-This is independent interoperability research. It is **not affiliated with or endorsed by
-MySchool**. No proprietary application content is redistributed here. The code is provided
-as-is for study and integration work; verify licensing and terms of service before commercial
-use. If you are a rights holder and believe something here should be removed, please open an
-issue.

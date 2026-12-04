@@ -179,33 +179,48 @@
 - **JAMB**: 37,724 questions, 49 year files, 25 subject files, 639 subject-year files.
 - **2,709** old-app images preserved (286 answer + 2,423 question).
 
-## 15. What is implemented vs identified
+## 15. What is implemented vs adapter-only
 
-### Implemented in `new-app-ui-kit/` (22 Dart files, ~3,062 lines)
+### Implemented in `new-app-full/` (52 Dart files, ~9,000 lines)
 
 - Design tokens + Material 3 light/dark theme.
-- News & Updates feed (All/News/Events), news card/list tile, article WebView with
-  `view_source=mobile`, share.
+- Login, registration, activation code, session persistence, forgot-password link,
+  Google/Apple entry points, profile editing and sign-out.
+- Dashboard: performance chart card, score/JAMB badges, leaderboard pill, feature tiles,
+  study-tool shortcuts, news preview, notification bell.
+- Five simulators: JAMB, WAEC, NECO, Challenge and Custom.
+  - Practice: 20 questions, 35 minutes.
+  - Full exam: 60 English + 40 others, 2 hours.
+  - Countdown, question palette, option selection, submit confirmation, result screen,
+    subject breakdown, answer review, retry.
+  - Scoring `round(correct / total * 400)`; `is_full_exam = total > 50`; English id `2`.
+- Study by subject with check-answer and explanations; syllabus browser; calculator.
+- News & Updates feed (All/News/Events), article WebView with `view_source=mobile`, share.
 - Notification centre, unread badge, FCM payload normaliser.
-- Dashboard: performance chart card, score/JAMB badges, leaderboard pill, feature/simulator
-  tiles, section header.
-- Shimmer skeletons, empty state, error/retry.
-- API client for blog/events, in-memory cache, tolerant JSON parsing, demo data.
-- Validated: 22 files parsed with Dart 3.14.2 (0 syntax errors); pure models + data layer
-  `dart analyze` clean. Full `flutter analyze` needs a Flutter SDK (`VALIDATION.md`).
+- Video lessons (YouTube WebView), documents list/open, payment methods with checkout
+  WebView adapter, community chat, tiered leaderboard, AI tutor (demo + HTTP adapter).
+- FAQ/Q&A, brochure, contact and services screens.
+- Theme, notification preference, activation and demo/live mode settings.
+- Structural validation: 52 files, balanced syntax, all local imports resolve. Full
+  `flutter analyze` still requires a Flutter SDK; see `new-app-full/VALIDATION.md`.
 
-### Identified only (not reimplemented)
+### Adapter-only or needs credentials (not faked)
 
-- Video/YouTube player runtime, payment checkout, Google/Apple auth, biometrics,
-  simulator runtimes, chat, AI assistant behaviour, leaderboard backend, document
-  download/open flows.
+- Firebase Cloud Messaging delivery (`docs/FCM_SETUP.md` has the wiring).
+- Play Billing / Google Pay / Flutterwave / Paystack server-side verification.
+- Google/Apple OAuth client IDs and token exchange.
+- Biometric unlock (`local_auth`).
+- Live chat/leaderboard backend, real AI endpoint, licensed video URLs.
+- Licensed question bank and full offline drift/sqlite cache.
+- Exact 8.2.2 Dart source (base split has no `libapp.so`).
 
-## 16. Evidence & source
+### Evidence & source
 
 | Item | Path |
 |---|---|
+| Full reusable Flutter app | `APP_FEATURES/new-app-full/` |
+| Original UI kit (kept for reference) | `APP_FEATURES/new-app-ui-kit/` |
 | Full upgrade & UI/UX report | `APP_FEATURES/NEW_APP_8.2.2_UPGRADES.md` |
-| Reconstructed Flutter kit | `APP_FEATURES/new-app-ui-kit/` |
 | Package inventory JSON | `APP_FEATURES/EVIDENCE/new_app_8.2.2/inspect_android_package.json` |
 | 250-package Dart list | `APP_FEATURES/EVIDENCE/new_app_8.2.2/DART_PACKAGES.txt` |
 | Onboarding / feature artwork | `APP_FEATURES/EVIDENCE/new_app_8.2.2/screen1..4.png`, `news.webp`, `event.png`, simulator icons |
