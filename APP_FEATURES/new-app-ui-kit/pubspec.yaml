@@ -1,0 +1,23 @@
+name: myschool_ui_kit
+description: Reconstructed Flutter UI kit for MySchool 8.2.2 - design system, news/updates feed, notifications.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  share_plus: ^7.2.2
+  webview_flutter: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
