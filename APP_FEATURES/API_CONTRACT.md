@@ -1,5 +1,7 @@
 # Recovered API contract
 
+## 4.0.2 legacy contract
+
 Base: `http://myschool.ng/` (the 4.0.2 `AppConstants` values are explicit HTTP).
 All requests are **GET** with query parameters unless noted. `APIRequestHandler.makeGetRequest()` always adds `device_type=mobile`; most callers also add `source=mobile`.
 
@@ -8,6 +10,22 @@ All requests are **GET** with query parameters unless noted. `APIRequestHandler.
 > `REA_VERIFICATION.md` §3. The reconstructed Flutter client defaults to
 > `https://myschool.ng` because 8.2.2 bundles ISRG Root X1; the live scheme is
 > not traffic-confirmed.
+
+## 8.2.2 exact contract
+
+The live 8.2.2 APK (`C:\Users\HP\Downloads\myschool-live.apk`) contains the
+real Dart AOT snapshot. The Dart package is `package:my_school/`. The exact
+104-endpoint contract is in `NEW_APP_8.2.2_DART_AOT.md` §3 and
+`GENERATED/8.2.2-urls.txt`. Notable differences from 4.0.2:
+
+- Base is `https://myschool.ng/api` (HTTPS, not HTTP).
+- Auth is now `/api/members/v2/login`, `/register`, `/profile`, `/logout`.
+- Activation is now `/api/app/v2/validate-code` (not `/api/app/validate_code`).
+- News is `/api/blog/v2`, not `/api/blog`.
+- Ranking is `/api/classroom/v2/exam_ranking`, not `/api/classroom/exam_ranking`.
+- PM is now `/api/members/v2/compose` and `/api/members/messages`, not `/api/members/pm/...`.
+- The app also calls `/api/analytics/events`, `/api/health`, and
+  `https://api.paystack.co/transaction/initialize`.
 
 Response envelope:
 ```json

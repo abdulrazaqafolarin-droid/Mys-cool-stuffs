@@ -236,6 +236,8 @@
 | Original UI kit (kept for reference) | `APP_FEATURES/new-app-ui-kit/` |
 | Full upgrade & UI/UX report | `APP_FEATURES/NEW_APP_8.2.2_UPGRADES.md` |
 | REA/JADX exact verification | `APP_FEATURES/REA_VERIFICATION.md` |
+| Dart AOT evidence (exact `my_school` package, routes, endpoints) | `APP_FEATURES/NEW_APP_8.2.2_DART_AOT.md` |
+| Universal APK with `libapp.so` | `C:\Users\HP\Downloads\myschool-live.apk` |
 | Package inventory JSON | `APP_FEATURES/EVIDENCE/new_app_8.2.2/inspect_android_package.json` |
 | 250-package Dart list | `APP_FEATURES/EVIDENCE/new_app_8.2.2/DART_PACKAGES.txt` |
 | Onboarding / feature artwork | `APP_FEATURES/EVIDENCE/new_app_8.2.2/screen1..4.png`, `news.webp`, `event.png`, simulator icons |
