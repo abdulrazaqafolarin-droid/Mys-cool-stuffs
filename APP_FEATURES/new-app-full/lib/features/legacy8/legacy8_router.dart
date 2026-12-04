@@ -6,6 +6,7 @@ import 'connect_module.dart';
 import 'dashboard_module.dart';
 import 'legacy8_core.dart';
 import 'marketplace_module.dart';
+import 'news_module.dart';
 import 'novels_module.dart';
 import 'notes_module.dart';
 import 'store_module.dart';
@@ -28,6 +29,7 @@ class Legacy8Router {
     'marketplace': Legacy8Routes.marketplace,
     'connect': Legacy8Routes.connect,
     'dashboard': Legacy8Routes.home,
+    'news': '/news',
   };
 
   /// Build a route for a feature by key: novels, brochure, notes, videos,
@@ -65,6 +67,8 @@ class Legacy8Router {
         return ConnectModule.screen(api: api, demoMode: demoMode);
       case 'dashboard':
         return DashboardModule.screen(api: api, demoMode: demoMode);
+      case 'news':
+        return NewsModule.screen(api: api, demoMode: demoMode);
       default:
         throw ArgumentError('Unknown legacy8 feature: $key');
     }
@@ -93,6 +97,7 @@ class Legacy8HubScreen extends StatelessWidget {
       _Entry('Marketplace', Icons.store_mall_directory_outlined, 'marketplace'),
       _Entry('Connect', Icons.forum_outlined, 'connect'),
       _Entry('Dashboard', Icons.dashboard_outlined, 'dashboard'),
+      _Entry('News', Icons.newspaper_outlined, 'news'),
     ];
 
     return Scaffold(

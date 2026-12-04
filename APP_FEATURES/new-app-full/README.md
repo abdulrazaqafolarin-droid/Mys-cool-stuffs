@@ -181,7 +181,7 @@ and the exact `AppConstants` extraction in `../REA_VERIFICATION.md`.
 
 ## Validation status
 
-- Dart SDK 3.5.4 parsed all 63 Dart files with `dart format`; no syntax errors.
+- Dart SDK 3.5.4 parsed all 64 Dart files with `dart format`; no syntax errors.
 - `dart analyze` on the pure Dart exam/auth models, engine and repository:
   **No issues found**.
 - All local imports resolve; no unbalanced files.

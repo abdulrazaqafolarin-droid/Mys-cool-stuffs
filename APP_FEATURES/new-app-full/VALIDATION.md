@@ -26,13 +26,13 @@
   has no `libapp.so`. The live universal APK carries 8.2.3 with 5,390 classes,
   1,016 resources, 50 components and the same v2 signer certificate.
   See `../REA_VERIFICATION.md`.
-- **legacy8 modules**: 8 reusable feature modules for novels, JAMB brochure,
+- **legacy8 modules**: 9 reusable feature modules for news, novels, JAMB brochure,
   lesson notes, video lessons, store, marketplace, connect and dashboard. Each
   module owns its models, repository, screens and route names.
 - **No secrets/assets committed**: no APK, database, question bank, images,
   payment keys, Firebase config or AI keys.
 
-Current count: **63 Dart files, ~11,900 lines** (plus the older Java app).
+Current count: **64 Dart files, ~12,200 lines** (plus the older Java app).
 
 ## What could not be run here
 

@@ -17,6 +17,7 @@ another Flutter app without taking the whole project.
 | Marketplace | `marketplace_module.dart` | `MarketplaceScreen` | `/api/marketplace`, `/api/marketplace/member/marketplace` |
 | Connect | `connect_module.dart` | `ConnectScreen` | `/api/members/friends`, `/api/members/messages`, `/api/groups/member/groups` |
 | Dashboard | `dashboard_module.dart` | `DashboardScreen` | `/api/app/home`, `/api/desktop-home-feeds` |
+| News | `news_module.dart` | `NewsScreen` | `/api/blog/v2`, `/api/blog/v2/notifications` |
 
 ## Quick use
 
@@ -34,7 +35,7 @@ Navigator.push(
   Legacy8Router.route(key: 'novels', api: api, demoMode: demo),
 );
 
-// or the launcher for all 8 features
+// or the launcher for all 9 features
 Navigator.push(
   context,
   MaterialPageRoute(builder: (_) => Legacy8HubScreen(api: api, demoMode: demo)),
@@ -52,6 +53,7 @@ StoreModule.screen(api: api, demoMode: demo)
 MarketplaceModule.screen(api: api, demoMode: demo)
 ConnectModule.screen(api: api, demoMode: demo)
 DashboardModule.screen(api: api, demoMode: demo)
+NewsModule.screen(api: api, demoMode: demo)
 ```
 
 ## Route names
