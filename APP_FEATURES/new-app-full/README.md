@@ -163,7 +163,10 @@ bare arrays/integers from the legacy count helpers. See `../API_CONTRACT.md`.
 
 ## Validation status
 
-- Structural parser check: all Dart files balanced, all local imports resolve.
+- Dart SDK 3.5.4 parsed all 52 files with `dart format`; no syntax errors.
+- `dart analyze` on the pure Dart exam/auth models, engine and repository:
+  **No issues found**.
+- All local imports resolve; no unbalanced files.
 - The workspace has no Flutter SDK (disk constrained), so `flutter analyze`
   has not been run here. Run `flutter pub get` and `flutter analyze` on a
   machine with the Flutter SDK before shipping.

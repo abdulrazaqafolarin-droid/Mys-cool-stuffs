@@ -2,8 +2,11 @@
 
 ## What was checked
 
-- **Dart structure**: all `lib/**/*.dart` files parsed with a bracket/string
-  balance checker; no unbalanced files.
+- **Dart parser**: all 52 `lib/**/*.dart` files were parsed with Dart SDK
+  **3.5.4** (`dart format --output=none`); no syntax errors.
+- **Pure Dart analysis**: `dart analyze` on the exam models, engine, repository
+  and auth models reports **No issues found**.
+- **Structure**: bracket/string balance checker reports no unbalanced files.
 - **Local imports**: every relative import resolves to a file in the project.
 - **Feature wiring**: `main.dart` → `app.dart` → auth gate → bottom navigation
   → dashboard, simulators, news, social hub and profile.

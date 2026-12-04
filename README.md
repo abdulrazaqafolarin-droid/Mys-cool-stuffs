@@ -119,4 +119,3 @@ reconstruction. See §6 of the upgrade document for how to recover the real Dart
 universal APK or the device's ABI split. Features that require third-party credentials
 (FCM, OAuth, Play Billing, gateways, biometrics, AI) ship as clearly marked adapter points,
 not fake integrations.
-
