@@ -13,7 +13,7 @@ The new app is a full rewrite of the old Java app in **Flutter**. It keeps the o
 
 | # | Upgrade | Headline |
 |---|---|---|
-| 1 | Flutter rewrite | 1 activity + 250 Dart packages, Material 3, offline SQLite (drift) |
+| 1 | Flutter rewrite | 1 app activity + 28 runtime plugins + 250 Dart packages, Material 3, offline SQLite |
 | 2 | Push notifications | Firebase Cloud Messaging + channels + boot/workmanager |
 | 3 | Social sign-in | Google Sign-In, Sign in with Apple, Credential Manager, biometrics |
 | 4 | Modern payments | Google Play Billing 8, Google Pay/Wallet, Flutterwave, Paystack |
@@ -46,17 +46,20 @@ design, not decompiled Dart. See §6 for how to obtain the exact code.
 | Version | 4.0.2 (code 19) | **8.2.2 (code 84)** |
 | Min / target SDK | 11 / 26 | **24 / 36** |
 | Engine | Native Android (Java) | **Flutter** (`libflutter` embedding) |
-| APK size | ~27 MB (single APK) | 8.6 MB base split (+ ABI/density splits) |
-| Activities | 30 | 1 (`com.myschool.cbt.MainActivity`) + Flutter routes |
-| Services / receivers | 0 / 0 | Firebase, WorkManager, media playback FGS, boot receiver |
+| APK size | 14.8 MB (single APK) | 8.6 MB base split (+ ABI/density splits) |
+| Activities | 30 | 1 app activity + 12 plugin activities (`com.myschool.cbt.MainActivity`) |
+| Services / receivers | 0 / 0 | 16 services, 15 receivers, 6 providers |
 | Permissions | 6 | **19** |
-| Classes | ~900 Java classes | 5,312 Java/Kotlin classes (plugins) + Dart AOT (not in base) |
-| Bundled Dart packages | n/a | **250** (`DART_PACKAGES.txt`) |
+| Classes | **2,136** Java classes (171 `com.myschool.*`) | **5,312** Java/Kotlin classes (28 runtime plugins) + Dart AOT (not in base) |
+| Resources | 4,022 | 573 |
+| Bundled Dart packages | n/a | **250** (`DART_PACKAGES.txt`); 28 linked Android plugins |
+| Signing | v1-only, standard Android debug certificate | v2 + v3, self-consistent, Play source stamp |
 
 ### Evidence used
 
 | Evidence | Path |
 |---|---|
+| JADX-verified manifest, signature, plugin and asset facts | `REA_VERIFICATION.md` |
 | Full package inventory (REA `inspect-android-package`) | `EVIDENCE/new_app_8.2.2/inspect_android_package.json` |
 | Dart package list (from gzip `NOTICES.Z`) | `EVIDENCE/new_app_8.2.2/DART_PACKAGES.txt` |
 | Bundled onboarding artwork | `EVIDENCE/new_app_8.2.2/screen1.png` … `screen4.png` |
@@ -67,6 +70,24 @@ design, not decompiled Dart. See §6 for how to obtain the exact code.
 
 Raw working copy (may be cleaned): `C:\Users\HP\AppData\Local\Temp\opencode\newapk\`
 (`classes.dex`, `resources.arsc`, `NOTICES.txt`, `assets/flutter_assets/…`).
+
+### 1.1 Exact JADX checks
+
+- **50 components**: 13 activities, 16 services, 15 receivers and 6 providers.
+  Only one is a first-party app activity (`MainActivity`); the rest are Flutter
+  or SDK infrastructure.
+- **No app-specific Java/Kotlin logic** beyond `MainActivity` and `R`.
+  `MainActivity` only calls `super()`; there are no custom method channels.
+- **No Android deep-link filter** (`VIEW` + `BROWSABLE`) anywhere in the
+  manifest. All notification/article routing is Dart-level.
+- **28 runtime Android plugins** are registered by
+  `GeneratedPluginRegistrant`; the full list is in `REA_VERIFICATION.md` §2.3.
+- **116 Flutter asset files** are present: Material/Cupertino/KaTeX fonts,
+  `sqlite3` native-asset metadata, ISRG Root X1, `done.wav` and feature artwork.
+  There is no bundled question database or content JSON.
+- **No `libapp.so` or ABI directory**: the base split cannot expose Dart source.
+- **v2 + v3 signatures**, self-consistent, Play source stamp present; the old
+  4.0.2 file is v1-only and debug-signed (see `REA_VERIFICATION.md` §3.2).
 
 ---
 
@@ -109,7 +130,7 @@ The old username/password + activation-code flow is retained — social sign-in 
 
 | Upgrade | Evidence |
 |---|---|
-| **Google Play Billing 8.0.0** | `com.android.billingclient:billing:8.0.0` metadata, `com.android.vending.BILLING`, `BillingProgramActivity` |
+| **Google Play Billing 8.0.0** | `com.android.billingclient:billing:8.0.0` metadata, `com.android.vending.BILLING`, `ProxyBillingActivity` / `ProxyBillingActivityV2` |
 | **Google Pay / Wallet** | `pay_android`, `pay_platform_interface`, `google-pay.svg`, `com.google.android.gms.wallet.api.enabled=true` |
 | **Flutterwave** | `flutterwave_standard`, `flutterwave.svg` |
 | **Paystack** | `pay_with_paystack`, `paystack.svg` |
@@ -185,9 +206,9 @@ Covered in depth in **§3**. Summary of evidence: `news.webp`, `event.png`, `scr
 | **Firebase Cloud Messaging** | `com.google.firebase.messaging`, `firebase_messaging`, `FirebaseMessagingService`, `com.google.android.c2dm.permission.RECEIVE` |
 | Android 13 permission | `android.permission.POST_NOTIFICATIONS` |
 | Boot persistence | `RECEIVE_BOOT_COMPLETED`, boot receiver |
-| Default icon / colour | meta-data `com.google.firebase.messaging.default_notification_icon=@mipmap/ic_notification`, `default_notification_color=@color/colorPrimary` |
-| Manual init | meta-data `firebase_messaging_auto_init_enabled=false` |
-| Analytics | `firebase_analytics`, `firebase_core`, measurement SDK |
+| Default icon / colour | meta-data `com.google.firebase.messaging.default_notification_icon=@drawable/ic_notification`, `default_notification_color=@color/colorPrimary` |
+| Manual init | meta-data `firebase_messaging_auto_init_enabled=false`; opt in explicitly before expecting a token or background delivery |
+| Analytics | `firebase_analytics` + measurement SDK registered, but `firebase_analytics_collection_enabled=false` until enabled |
 | Background scheduling | `workmanager` |
 | In-app badge | PM unread count endpoint (old) + chat badge (screenshot) |
 
@@ -223,23 +244,26 @@ Observed queries in the manifest: `VIEW https`, `DIAL tel`, `SEND`, `PROCESS_TEX
 
 | Evidence | Implication |
 |---|---|
-| `assets/flutter_assets/assets/certs/isrgrootx1.pem` | Let's Encrypt ISRG Root X1 is bundled → the new app uses **HTTPS/TLS** and pins/trusts that root. Old app was plain `http://myschool.ng/`. |
+| `assets/flutter_assets/assets/certs/isrgrootx1.pem` | Let's Encrypt ISRG Root X1 is bundled; this is consistent with HTTPS/TLS. Old app was explicit `http://myschool.ng/`. |
+| Manifest `usesCleartextTraffic=true` | Cleartext is still permitted; HTTPS is not enforced by the manifest. |
 | `fallback_root_certificates`, `crypto`, `xxhash`, `uuid` | certificate fallback, hashing, IDs |
 | `wycheproof_testvectors` | crypto test vectors (from a dependency) |
 
-> Verify the live scheme with a proxy/traffic capture before hard-coding. The kit defaults to
-> `https://myschool.ng`, with the base URL configurable.
+> The scheme is not traffic-confirmed. The asset and old-vs-new architecture point to HTTPS, but
+> verify with a proxy/traffic capture. The kit defaults to `https://myschool.ng`, with the base URL
+> configurable.
 
 ### 2.13 What was removed or changed vs v4.0.2
 
 | Old (4.0.2) | New (8.2.2) | Notes |
 |---|---|---|
-| 30 Activities + XML layouts | 1 `MainActivity` + Flutter routes | all UI re-implemented in Dart |
+| 30 Activities + XML layouts | 1 app activity + 12 plugin activities + Flutter routes | all UI re-implemented in Dart |
 | `CALL_PHONE`, `READ_CONTACTS`, `GET_ACCOUNTS`, `READ_PROFILE` | **removed** | contact/phone access no longer requested; use `tel:`/`share` intents |
 | 6 permissions | 19 permissions | push, billing, biometrics, media, ads attribution |
-| 0 services / 0 receivers | FCM service, WorkManager, media FGS, boot receiver | background notifications/sync |
+| 0 services / 0 receivers | 16 services / 15 receivers / 6 providers | FCM, WorkManager, media FGS, boot/reschedule |
 | Manual activation only | activation **+ Play Billing + wallets + gateways** | hybrid monetization |
-| `http://myschool.ng/` | HTTPS (ISRG root bundled) | see §2.12 |
+| `http://myschool.ng/` | HTTPS default (ISRG root bundled; cleartext still allowed) | see §2.12 |
+| v1-only, debug-signed (supplied file) | v2 + v3, self-consistent, Play source stamp | cannot update the supplied install in place |
 | Static dashboard | performance chart, leaderboard, chat, AI, video | engagement layer |
 | Toast-only feedback | shimmer, skeletons, spring animations, haptics-style polish | perceived speed |
 
@@ -296,7 +320,7 @@ Observed queries in the manifest: `VIEW https`, `DIAL tel`, `SEND`, `PROCESS_TEX
 | Pagination | `number_pagination` | archive pages |
 | Empty state | `empty.svg`, `empty-sub.svg` | no-news illustration |
 | Pull-to-refresh | Flutter `RefreshIndicator` | standard |
-| Push deep-link | `firebase_messaging` | notification opens article |
+| Push deep-link *(reconstructed)* | `firebase_messaging` | Dart-level route from payload; manifest has no `VIEW`/`BROWSABLE` filter |
 
 **Likely information architecture**
 

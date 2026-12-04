@@ -74,7 +74,7 @@ class _LeaderboardList extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Tiers: gold, silver and bronze. Connect the ranking endpoint '
-          '(`/api/classroom/ranking`) for live positions.',
+          '(`/api/classroom/exam_ranking`) for live positions.',
           style: theme.textTheme.labelSmall,
         ),
       ],

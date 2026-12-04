@@ -36,12 +36,13 @@ class AppConfig {
   static const String editProfile = '/api/members/edit_profile';
   static const String news = '/api/blog';
   static const String events = '/api/events';
-  static const String pmUnread = '/api/messages/unread/count';
-  static const String faqNotification = '/api/faq/notification';
-  static const String postResult = '/api/classroom/post_result';
-  static const String ranking = '/api/classroom/ranking';
-  static const String orders = '/api/orders/details';
-  static const String paymentConfig = '/api/payment/config';
+  static const String pmUnread = '/api/members/pm/notification_count/';
+  static const String faqNotification =
+      '/api/questions/change_notification_status';
+  static const String postResult = '/api/classroom/exam_result';
+  static const String ranking = '/api/classroom/exam_ranking';
+  static const String orders = '/api/app/order_info';
+  static const String paymentConfig = '/api/orders/payment_config';
 
   /// Feature flags. External providers stay off until credentials are added.
   static const bool googleSignInEnabled = bool.fromEnvironment(

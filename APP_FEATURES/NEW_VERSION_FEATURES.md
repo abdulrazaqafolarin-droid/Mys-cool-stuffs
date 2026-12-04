@@ -5,15 +5,18 @@
 > Status: **base split** (8.6 MB). It contains `classes.dex`, resources and Flutter assets, but no
 > `lib/arm64-v8a/libapp.so`, so Dart source/strings are not recoverable from this file alone.
 > Everything below is confirmed from the manifest, DEX, resources, Flutter assets, package notices
-> and bundled screenshots, unless marked *(reconstructed)*.
+> and bundled screenshots, unless marked *(reconstructed)*. Exact JADX records (5,312 classes,
+> 573 resources, 50 components, 28 runtime plugins, 116 assets, signatures) are in
+> `REA_VERIFICATION.md`.
 
 ---
 
 ## 1. Platform & architecture
 
-- Full **Flutter rewrite** of the old native Java app; one `MainActivity` + Flutter routes.
+- Full **Flutter rewrite** of the old native Java app; one app `MainActivity` + Flutter routes.
 - **Material 3** theming, light and dark mode.
-- **250 Dart packages** bundled (`EVIDENCE/new_app_8.2.2/DART_PACKAGES.txt`).
+- **250 Dart packages** bundled (`EVIDENCE/new_app_8.2.2/DART_PACKAGES.txt`); exactly
+  **28 Android runtime plugins** registered by `GeneratedPluginRegistrant`.
 - **Offline question bank**: `drift`, `drift_dev`, `sqflite`, `sqflite_android`, `sqlite3`,
   `sqlite3_flutter_libs`, `sqlparser`.
 - **State management**: `flutter_bloc`, `bloc`, `provider`, `rxdart`, `fpdart`, `equatable`.
@@ -105,7 +108,9 @@
   `timeago` relative dates, `empty.svg` empty state, carousel highlights
   (`carousel_slider`, `smooth_page_indicator`), sticky month headers, number pagination.
 - **Events**: same card with event-date chip; tap opens `news_url`.
-- **Push deep-link**: FCM payload opens the article (`type`, `id`, `url`).
+- **Push deep-link** *(reconstructed)*: FCM payload likely opens an article using
+  `type`, `id` or `url`. The manifest has no Android `VIEW`/`BROWSABLE` filter, so any
+  deep-link handling must be implemented in Dart.
 - **Artwork**: `news.webp` hero, `event.png` event fallback, `screen4.png` card design.
 
 ## 9. Notifications
@@ -114,11 +119,15 @@
   `com.google.android.c2dm.permission.RECEIVE`).
 - **Android 13 permission** `POST_NOTIFICATIONS`.
 - **Boot persistence**: `RECEIVE_BOOT_COMPLETED` + boot receiver.
-- **Default icon/colour**: `@mipmap/ic_notification`, `@color/colorPrimary`.
-- **Manual init**: `firebase_messaging_auto_init_enabled=false`.
-- **Analytics**: `firebase_analytics`, `firebase_core`, measurement SDK.
+- **Default icon/colour**: `@drawable/ic_notification`, `@color/colorPrimary`.
+- **Manual init**: `firebase_messaging_auto_init_enabled=false`; opt in before expecting a
+  token or background delivery.
+- **Analytics**: `firebase_analytics`, `firebase_core`, measurement SDK registered, but
+  `firebase_analytics_collection_enabled=false` until explicitly enabled.
 - **Background scheduling**: `workmanager`.
 - **In-app badges**: PM unread count (old API) + chat unread badge (screenshot).
+- **No Android deep links**: the manifest has no `VIEW`/`BROWSABLE` component filter;
+  notification/article routing is Dart-level.
 
 ## 10. UI/UX toolkit
 
@@ -151,21 +160,26 @@
 
 ## 12. Security & transport
 
-- Bundled `assets/flutter_assets/assets/certs/isrgrootx1.pem` → **HTTPS/TLS** with
-  Let’s Encrypt ISRG Root X1 trust (old app used plain `http://myschool.ng/`).
+- Bundled `assets/flutter_assets/assets/certs/isrgrootx1.pem` → consistent with **HTTPS/TLS**
+  using Let’s Encrypt ISRG Root X1 (old app used explicit `http://myschool.ng/`).
+- Manifest `usesCleartextTraffic=true`: cleartext is still permitted, so HTTPS is a safe
+  default rather than a manifest-enforced guarantee. Confirm with traffic capture.
 - `fallback_root_certificates`, `crypto`, `xxhash`, `uuid`.
 - `wycheproof_testvectors` (crypto test vectors from a dependency).
+- New APK is self-consistent **v2 + v3** signed with a Play source stamp. The supplied
+  4.0.2 APK is v1-only and debug-signed, so it cannot be updated in place.
 
 ## 13. Removed or changed vs 4.0.2
 
 | Old (4.0.2) | New (8.2.2) |
 |---|---|
-| 30 Activities + XML layouts | 1 `MainActivity` + Flutter routes |
+| 30 Activities + XML layouts | 1 app activity + 12 plugin activities + Flutter routes |
 | `CALL_PHONE`, `READ_CONTACTS`, `GET_ACCOUNTS`, `READ_PROFILE` | **removed** (uses `tel:` / share intents) |
 | 6 permissions | **19 permissions** (push, billing, biometrics, media, ads attribution) |
-| 0 services / 0 receivers | FCM service, WorkManager, media FGS, boot receiver |
+| 0 services / 0 receivers / 0 providers | 16 services / 15 receivers / 6 providers |
 | Manual activation only | activation **+ Play Billing + wallets + gateways** |
-| `http://myschool.ng/` | **HTTPS** (ISRG root bundled) |
+| `http://myschool.ng/` | HTTPS default (ISRG root bundled; cleartext still allowed) |
+| v1-only, debug-signed | v2 + v3, Play source stamp; in-place update from supplied old APK is blocked |
 | Static dashboard | performance chart, leaderboard, chat, AI, video |
 | Toast-only feedback | shimmer, skeletons, spring animations, polished states |
 
@@ -221,8 +235,9 @@
 | Full reusable Flutter app | `APP_FEATURES/new-app-full/` |
 | Original UI kit (kept for reference) | `APP_FEATURES/new-app-ui-kit/` |
 | Full upgrade & UI/UX report | `APP_FEATURES/NEW_APP_8.2.2_UPGRADES.md` |
+| REA/JADX exact verification | `APP_FEATURES/REA_VERIFICATION.md` |
 | Package inventory JSON | `APP_FEATURES/EVIDENCE/new_app_8.2.2/inspect_android_package.json` |
 | 250-package Dart list | `APP_FEATURES/EVIDENCE/new_app_8.2.2/DART_PACKAGES.txt` |
 | Onboarding / feature artwork | `APP_FEATURES/EVIDENCE/new_app_8.2.2/screen1..4.png`, `news.webp`, `event.png`, simulator icons |
-| Raw APK extraction (now permanent) | `APP_FEATURES/EVIDENCE/new_app_8.2.2/raw/` (`classes.dex`, `resources.arsc`, `NOTICES.txt`, `assets/`) |
+| Raw APK extraction (local workspace only, excluded from publish) | `APP_FEATURES/EVIDENCE/new_app_8.2.2/raw/` (`classes.dex`, `resources.arsc`, `NOTICES.txt`, `assets/`) |
 | Source APK | `C:\Users\HP\Downloads\Myschool.apk` (SHA-256 in `APK_SHA256.txt`) |

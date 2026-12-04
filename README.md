@@ -39,6 +39,14 @@ The application requests 6 dangerous permissions:
 
 All functionality appears to be activity-based with no background services or broadcast receivers.
 
+### Signing / distribution
+The supplied APK is **v1-only** and signed with the standard Android debug
+certificate (`O=Android, OU=Android, CN=Android`). Its `BuildConfig` says
+`BUILD_TYPE=release` and `DEBUG=false`, so it is a release build re-signed with a
+debug key, not the Play artifact. It shares `com.myschool.cbt` with 8.2.2 but not
+the signer, so this exact install cannot update in place. Full evidence:
+`APP_FEATURES/REA_VERIFICATION.md`.
+
 ### Directory Structure
 The analysis output is organized in `/c/Users/HP/Downloads/MySchool_ReverseEngineered/`:
 - `AndroidManifest.info` - General manifest information
@@ -51,7 +59,9 @@ The analysis output is organized in `/c/Users/HP/Downloads/MySchool_ReverseEngin
 - `README.md` - This file
 
 ### Tools Used
-- **androguard** Python library for APK analysis
+- **REA 6.10.1** + **JADX headless provider 0.7.1** for manifest, DEX, signature
+  and method verification (`APP_FEATURES/REA_VERIFICATION.md`)
+- **androguard** Python library for the early APK inventory
 - Custom analysis script: `analyze_apk.py`
 
 ### Notes
@@ -92,6 +102,9 @@ left untouched.
 The newer `Myschool.apk` (`com.myschool.cbt` **8.2.2 / code 84**, Flutter, minSdk 24 / target 36)
 was analysed as a Play base split. See:
 
+- **`APP_FEATURES/REA_VERIFICATION.md`** — exact JADX/REA verification of both APKs:
+  signatures, 50 components, 28 runtime plugins, 116 Flutter assets, the missing
+  `libapp.so`, old `AppConstants` endpoints, and the signing/migration caveat.
 - **`APP_FEATURES/NEW_VERSION_FEATURES.md`** — durable one-page inventory of every
   new-version feature, what is implemented, and where the evidence lives.
 - **`APP_FEATURES/NEW_APP_8.2.2_UPGRADES.md`** — 14 upgrade groups (FCM push, Google/Apple
@@ -109,9 +122,9 @@ was analysed as a Play base split. See:
 - **`APP_FEATURES/new-app-ui-kit/`** — the original, smaller UI kit kept for reference
   (design tokens, news feeds, article WebView, notification centre and dashboard components).
 - **`APP_FEATURES/EVIDENCE/new_app_8.2.2/`** — package inventory JSON, the 250-package Dart
-  list, bundled screenshots (`screen1..4`), news/event art and simulator icons, plus a
-  permanent `raw/` copy of the APK extraction (`classes.dex`, `resources.arsc`, `NOTICES.txt`,
-  `assets/`) and `APK_SHA256.txt`.
+  list, bundled screenshots (`screen1..4`), news/event art and simulator icons, plus
+  `APK_SHA256.txt`. The raw `classes.dex` / `resources.arsc` / `assets/` extraction stays in
+  the local workspace and is excluded from the published repo.
 
 Limitation: the base split has **no `lib/arm64-v8a/libapp.so`** (the Dart AOT snapshot), so the
 exact Dart source is not recoverable from it; the Flutter app is an evidence-based

@@ -11,10 +11,10 @@ The kit intentionally does not depend on Firebase, so it builds without
 
 <meta-data
     android:name="com.google.firebase.messaging.default_notification_icon"
-    android:value="@mipmap/ic_notification"/>
+    android:resource="@drawable/ic_notification"/>
 <meta-data
     android:name="com.google.firebase.messaging.default_notification_color"
-    android:value="@color/colorPrimary"/>
+    android:resource="@color/colorPrimary"/>
 <meta-data
     android:name="firebase_messaging_auto_init_enabled"
     android:value="false"/>
@@ -32,7 +32,12 @@ Add `google-services.json` to `android/app/` and the Google Services Gradle plug
 
 ```dart
 await Firebase.initializeApp();
+// 8.2.2 sets firebase_messaging_auto_init_enabled=false.
+await FirebaseMessaging.instance.setAutoInitEnabled(true);
 ```
+
+Analytics collection is also disabled by manifest metadata; enable it separately only if
+your privacy policy allows it.
 
 ## 2. Request the Android 13+ permission
 

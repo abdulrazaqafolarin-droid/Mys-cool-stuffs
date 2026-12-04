@@ -1,0 +1,118 @@
+============================================================================================
+  MySchool '19 PRO - PAST QUESTIONS
+============================================================================================
+Section    : INDEX - all split files
+Questions  : 45938
+Source APK : MySchool  '19 PRO.apk
+SHA-256    : d4b0aafd5d52da4207d332e8aa4a8a21326279e479d8b00132b26315a1b80d52
+Database   : assets/Myschool_question_db_2.db (table: questions)
+Arrangement: See folders By_Subject and By_Exam_Body
+Images     : ../exam_images/question/ and ../exam_images/answer/
+============================================================================================
+
+BY SUBJECT (15 files)
+  01_Mathematics.txt                                        3659
+  02_English Language.txt                                   6742
+  03_Chemistry.txt                                          3235
+  04_Physics.txt                                            3658
+  05_Biology.txt                                            3970
+  06_Geography.txt                                          2978
+  07_Literature in English.txt                              2967
+  08_Economics.txt                                          3469
+  09_Commerce.txt                                           3229
+  10_Accounts - Principles of Accounts.txt                  2522
+  11_Government.txt                                         3824
+  12_Christian Religious Knowledge (CRK).txt                3298
+  14_Agricultural Science.txt                               1707
+  16_Islamic Religious Knowledge (IRK).txt                   478
+  17_History.txt                                             202
+
+BY EXAM BODY (4 files)
+  JAMB.txt                                                 24155
+  NECO.txt                                                  2251
+  OTHERS.txt                                                   3
+  WAEC.txt                                                 19529
+
+TOTAL: 45938 questions
+
+============================================================================================
+  UPDATE - MySchool CBT v8.2.2 bulk sync export
+============================================================================================
+New dataset (v8 sync)      : 70795
+Old app (2019 PRO)         : 45938
+Overlap (same question ID) : 45266
+Genuinely new (by ID)      : 25529
+Old-only (deleted/absent)  : 672
+Merged unique total        : 71467
+
+Files:
+  New_Questions\MySchool_New_Questions.txt       70795 questions
+  New_Questions\Only_Not_In_Old_App.txt          25529 new questions
+  New_Questions\By_Subject\                      34 files
+  New_Questions\By_Exam_Body\                    JAMB / WAEC / NECO
+  New_Questions\images\                          question / answer / editor
+  New_Questions\AI_Explanations_New_Only.txt     16102 AI explanations
+  New_Questions\AI_Explanations_By_Subject\      34 per-subject AI files
+  New_Questions\ai_explanations_new_only.jsonl   16102 machine-readable
+  IMAGE_LOCATIONS_QUESTION.txt                    5336 question images mapped
+  IMAGE_LOCATIONS_ANSWER.txt                      760 answer images mapped
+  IMAGE_LOCATIONS_EDITOR.txt                      115 editor images mapped
+  image_locations.csv                             6211 combined rows
+  SYLLABUS\JAMB\                                  25 JAMB syllabus files
+  SYLLABUS\WAEC\                                  33 WAEC syllabus files
+  SYLLABUS\MySchool_Syllabus_All.txt              all syllabi combined
+  SYLLABUS\SUBJECT_COVERAGE.txt                   syllabus vs questions
+  JAMB\All_JAMB_Questions.txt                     37724 JAMB questions
+  JAMB\All_JAMB_By_Year.txt                       37724 arranged year>subject
+  JAMB\By_Year\                                   49 per-year files
+  JAMB\By_Subject\                                25 JAMB subject files
+  JAMB\By_Subject_By_Year\                        639 subject-year files
+  JAMB\COUNTS_BY_SUBJECT_AND_YEAR.txt             subject x year matrix
+  JAMB\COUNTS_BY_SUBJECT_AND_YEAR.csv             subject x year counts
+  JAMB\JAMB_SUBJECT_YEAR_REFERENCE.txt            readable reference sheet
+  JAMB\JAMB_SUBJECT_YEAR_REFERENCE.md             reference (markdown)
+  JAMB\images\question|answer|editor\             3898 JAMB image files
+  JAMB\IMAGE_LOCATIONS_JAMB.txt                   JAMB image locations
+  MySchool_All_Questions_Merged.txt              71467 unique
+  Merged_By_Subject\                             34 merged files
+  README_NEW_EXPORT.txt                          full details
+============================================================================================
+
+============================================================================================
+  NEW APP ANALYSIS - MySchool 8.2.2 (Flutter)
+============================================================================================
+Target            : Myschool.apk (base split), com.myschool.cbt 8.2.2 (84), Flutter,
+                    minSdk 24 / targetSdk 36
+Feature inventory : APP_FEATURES\NEW_VERSION_FEATURES.md
+Upgrade report    : APP_FEATURES\NEW_APP_8.2.2_UPGRADES.md
+REA verification  : APP_FEATURES\REA_VERIFICATION.md
+  - exact JADX checks: 5,312 classes, 573 resources, 50 components, 28 runtime
+    plugins, 116 Flutter assets, v2+v3 signatures, no libapp.so in base split
+  - old APK: 2,136 classes, 30 activities, v1-only debug certificate; same
+    package but different signer, so the supplied old install cannot update in place
+  - 14 upgrade groups: FCM push, Google/Apple sign-in + biometrics, Play Billing 8 /
+    Google Pay / Flutterwave / Paystack, video lessons, five simulators, AI entry point,
+    leaderboard + tier badges, community chat, News & Updates, math rendering,
+    offline drift DB, documents/sharing, dark mode, analytics/ads attribution
+  - News & Updates deep dive (old vs new, card anatomy, flow, API mapping, FCM topics)
+  - UI/UX design system + per-component/per-screen style inventory
+Full Flutter app  : APP_FEATURES\new-app-full\   (Flutter, demo mode default)
+  - login/registration/activation, dashboard, five simulators, timer/palette/review,
+    study + syllabus + calculator, News & Updates + article reader, notifications,
+    video lessons, documents, payments, chat, leaderboard, AI tutor, FAQ,
+    brochure/contact/services, profile/settings, dark mode
+  - exact Dart source is unavailable; this is an evidence-based reconstruction
+  - external providers (FCM, OAuth, billing, AI, live chat) are adapter points
+UI kit            : APP_FEATURES\new-app-ui-kit\   (original smaller kit)
+  - design tokens, news + updates feeds, article WebView, notification centre,
+    dashboard/performance components, shimmer skeletons, empty/error states
+Evidence          : APP_FEATURES\EVIDENCE\new_app_8.2.2\
+  - inspect_android_package.json, DART_PACKAGES.txt (250 packages),
+    screen1..4 onboarding artwork, news.webp, event.png, simulator icons
+  - raw\ : classes.dex, resources.arsc, NOTICES.txt, assets\ (local workspace only;
+    excluded from the published repository)
+  - APK_SHA256.txt : source APK fingerprint
+Note              : the base split has no lib/arm64-v8a/libapp.so, so exact Dart source is
+                    not recoverable from it; the UI kit is an evidence-based reconstruction
+                    (see report section 6 for the universal/ABI-split recovery path)
+============================================================================================

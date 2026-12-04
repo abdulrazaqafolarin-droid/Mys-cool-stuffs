@@ -16,8 +16,14 @@
   - English subject id `2`.
   - `is_full_exam = total > 50`.
   - JAMB score `round(correct / total * 400)`.
-- **Recovered endpoints**: login, register, activation, blog/events, ranking,
-  result posting, notifications.
+- **Recovered endpoints**: login, register, activation, blog/events,
+  `/api/classroom/exam_ranking`, `/api/classroom/exam_result`,
+  `/api/members/pm/notification_count/`,
+  `/api/questions/change_notification_status`, `/api/app/order_info` and
+  `/api/orders/payment_config`.
+- **REA/JADX verification**: 8.2.2 has 5,312 plugin classes, 573 resources,
+  50 components, 28 runtime plugins and 116 Flutter asset files; the base split
+  has no `libapp.so`. See `../REA_VERIFICATION.md`.
 - **No secrets/assets committed**: no APK, database, question bank, images,
   payment keys, Firebase config or AI keys.
 

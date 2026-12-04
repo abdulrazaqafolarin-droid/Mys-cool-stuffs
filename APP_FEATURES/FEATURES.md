@@ -6,7 +6,14 @@
 **minSdk:** 11 · **targetSdk:** 26
 **SHA-256:** `d4b0aafd5d52da4207d332e8aa4a8a21326279e479d8b00132b26315a1b80d52`
 **Recovered with:** REA 6.10.1 + JADX headless provider 0.7.1
-**Evidence:** 139 decompiled class/method sources in `EVIDENCE/decompiled/`, class/method index in `EVIDENCE/inventory/CLASS_METHOD_INDEX.txt`
+**Verified size:** 2,136 classes · 4,022 resources · 30 activities (0 services/receivers/providers)
+**Signing:** v1-only, standard Android debug certificate; `BUILD_TYPE=release`, `DEBUG=false`.
+**Evidence:** 139 decompiled class/method sources in `EVIDENCE/decompiled/`, class/method index in `EVIDENCE/inventory/CLASS_METHOD_INDEX.txt`; exact JADX verification in `REA_VERIFICATION.md`.
+
+> The supplied old APK is a release build re-signed with the Android debug key, not the
+> Play-signed artifact. It shares `com.myschool.cbt` with 8.2.2 but not the signer, so a
+> device with this exact build cannot update in place; uninstall first. See
+> `REA_VERIFICATION.md` §3.2.
 
 Every feature below is implemented in `reusable-app/` as dependency-free Java (Android SDK + `org.json` + SQLite only), so it can be dropped into another Android app.
 

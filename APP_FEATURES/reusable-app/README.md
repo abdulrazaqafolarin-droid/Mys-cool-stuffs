@@ -5,8 +5,13 @@ Dependency-free Java implementation of every feature recovered from
 
 - Android SDK + `org.json` + SQLite only — no Retrofit, Gson, AndroidX, Room or Firebase.
 - Drop the `com/myschool/reusable` package into any Android app, or build this folder as a sample app.
-- The question bank (45,938 questions, 15 subjects, 9 faculties, 862 courses) and 2,709 question images are **not redistributed** in this repository. Supply a licensed copy under `app/src/main/assets/` (`Myschool_question_db_2.db`, `exam_images/…`) before running exam/study screens.
-- Feature catalogue and API contract: [`../FEATURES.md`](../FEATURES.md), [`../API_CONTRACT.md`](../API_CONTRACT.md). Decompiled evidence is kept in the private local workspace.
+- The shipped question bank (45,938 questions, 15 subjects, 9 faculties, 862 courses) and all 2,709 question images are bundled under `app/src/main/assets/`.
+- Feature-by-feature evidence and decompiled sources: [`../FEATURES.md`](../FEATURES.md), [`../API_CONTRACT.md`](../API_CONTRACT.md), [`../REA_VERIFICATION.md`](../REA_VERIFICATION.md), [`../EVIDENCE/`](../EVIDENCE/).
+
+> The supplied source APK is v1-only and re-signed with the Android debug key
+> (`BUILD_TYPE=release`, `DEBUG=false`). It is not the Play-signed artifact and
+> cannot be updated in place to the v2/v3 8.2.2 build. See
+> [`../REA_VERIFICATION.md`](../REA_VERIFICATION.md) §3.2.
 
 ---
 
@@ -396,6 +401,8 @@ double e = CalculatorEngine.evaluate("(2+3)*4 - sqrt(16)");            // 16
 
 - `../FEATURES.md` — 53-feature catalogue with original classes/methods.
 - `../API_CONTRACT.md` — endpoints, parameters, response shapes.
+- `../REA_VERIFICATION.md` — exact manifest, signature, class counts and
+  `AppConstants` endpoint extraction.
 - `../EVIDENCE/decompiled/` — 139 REA/JADX class/method sources.
 - `../EVIDENCE/inventory/CLASS_METHOD_INDEX.txt` — class/field/method index.
 - `../EVIDENCE/inventory/DB_SCHEMA.txt` — exact SQLite schema and row counts.

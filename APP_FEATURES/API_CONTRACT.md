@@ -1,7 +1,13 @@
 # Recovered API contract
 
-Base: `http://myschool.ng/`
+Base: `http://myschool.ng/` (the 4.0.2 `AppConstants` values are explicit HTTP).
 All requests are **GET** with query parameters unless noted. `APIRequestHandler.makeGetRequest()` always adds `device_type=mobile`; most callers also add `source=mobile`.
+
+> Verified against `com.myschool.config.AppConstants` with REA/JADX. Exact base
+> constants and the old-app distribution/signing notes are in
+> `REA_VERIFICATION.md` §3. The reconstructed Flutter client defaults to
+> `https://myschool.ng` because 8.2.2 bundles ISRG Root X1; the live scheme is
+> not traffic-confirmed.
 
 Response envelope:
 ```json

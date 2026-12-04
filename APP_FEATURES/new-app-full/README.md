@@ -9,7 +9,8 @@ content or credentials.
 > **not** contain `lib/arm64-v8a/libapp.so` (the Dart AOT snapshot), so the exact
 > Dart source cannot be extracted. Behaviour, endpoints and design were
 > recovered from the APK resources, bundled screenshots, the old app and the
-> new-app package list. See `../NEW_APP_8.2.2_UPGRADES.md`.
+> new-app package list. See `../NEW_APP_8.2.2_UPGRADES.md` and the
+> JADX-verified `../REA_VERIFICATION.md`.
 
 ## Run
 
@@ -46,6 +47,19 @@ demo mode.
 
 `API_BASE` defaults to `https://myschool.ng`. The old app used HTTP; 8.2.2
 bundles the ISRG Root X1 certificate, so HTTPS is the safe default.
+
+## REA-verified 8.2.2 constraints
+
+- The 8.2.2 base split has **no `libapp.so`** and **28 runtime Android
+  plugins**; it is not a universal APK.
+- `MainActivity` contains no custom Java/Kotlin and the manifest has **no
+  Android deep-link filter**. FCM/article routing is therefore Dart-level.
+- FCM auto-init and Firebase Analytics collection are disabled by manifest
+  metadata. Enable them explicitly before relying on push or analytics.
+- The app allows cleartext traffic but ships ISRG Root X1; HTTPS is the
+  evidence-backed default, not a traffic-confirmed guarantee.
+- Exact signing, component, plugin and asset records are in
+  `../REA_VERIFICATION.md`.
 
 ## Feature coverage
 
@@ -142,14 +156,17 @@ lib/
 | Activation | `GET /api/app/validate_code` |
 | News | `GET /api/blog?tag=latest_posts&limit=25` |
 | Events | `GET /api/events?tag=events&limit=25` |
-| Article detail | `/api/blog/{id}?view_source=mobile` |
-| PM unread | `/api/messages/unread/count` |
-| FAQ notifications | `/api/faq/notification` |
-| Ranking | `/api/classroom/ranking` |
-| Result posting | `/api/classroom/post_result` |
+| Article detail | the item's `url` with `view_source=mobile` appended |
+| PM unread | `GET /api/members/pm/notification_count/` |
+| FAQ notifications | `GET /api/questions/change_notification_status` |
+| Ranking | `GET /api/classroom/exam_ranking` |
+| Result posting | `GET /api/classroom/exam_result` |
+| Order info | `GET /api/app/order_info` |
+| Payment config | `GET /api/orders/payment_config` |
 
 The server envelope is `{status, message, data}`. `ApiClient` also tolerates
-bare arrays/integers from the legacy count helpers. See `../API_CONTRACT.md`.
+bare arrays/integers from the legacy count helpers. See `../API_CONTRACT.md`
+and the exact `AppConstants` extraction in `../REA_VERIFICATION.md`.
 
 ## Safety and reusability notes
 

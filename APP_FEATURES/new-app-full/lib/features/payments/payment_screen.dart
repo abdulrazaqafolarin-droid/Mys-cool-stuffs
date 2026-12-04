@@ -181,8 +181,9 @@ class PaymentScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Demo amount. The live price comes from '
-                  '/api/payment/config.',
+                  'Demo amount. The live amount comes from '
+                  '/api/app/order_info; gateway config comes from '
+                  '/api/orders/payment_config.',
                   style: theme.textTheme.labelSmall,
                 ),
               ],

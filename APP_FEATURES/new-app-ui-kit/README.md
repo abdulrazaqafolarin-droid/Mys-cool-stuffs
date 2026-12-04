@@ -10,7 +10,8 @@ plus the core dashboard components, and is deliberately small:
 
 > This is a **reconstruction**, not decompiled Dart. The 8.2.2 base APK does not contain
 > `lib/arm64-v8a/libapp.so` (the Dart AOT snapshot), so exact widget code cannot be recovered
-> from it. See `../NEW_APP_8.2.2_UPGRADES.md` §6.
+> from it. See `../NEW_APP_8.2.2_UPGRADES.md` §6 and the exact JADX records in
+> `../REA_VERIFICATION.md`.
 
 ## Run
 
