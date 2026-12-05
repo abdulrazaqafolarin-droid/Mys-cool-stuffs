@@ -195,7 +195,7 @@
 
 ## 15. What is implemented vs adapter-only
 
-### Implemented in `new-app-full/` (52 Dart files, ~9,000 lines)
+### Implemented in `new-app-full/` (64 Dart files, ~12,550 lines)
 
 - Design tokens + Material 3 light/dark theme.
 - Login, registration, activation code, session persistence, forgot-password link,
@@ -215,8 +215,42 @@
   WebView adapter, community chat, tiered leaderboard, AI tutor (demo + HTTP adapter).
 - FAQ/Q&A, brochure, contact and services screens.
 - Theme, notification preference, activation and demo/live mode settings.
-- Structural validation: 52 files, balanced syntax, all local imports resolve. Full
+- `legacy8/` reusable modules: News, Novels, JAMB brochure, lesson notes, video
+  lessons, store, marketplace, connect and dashboard, with models, repositories,
+  screens, route names and demo/live modes.
+- Novels: 90 public titles and 93 chapter revision summaries in
+  `assets/novels/novels_combined.json`; `tools/fetch_novels.py` refreshes it.
+- Structural validation: 64 files, balanced syntax, all local imports resolve. Full
   `flutter analyze` still requires a Flutter SDK; see `new-app-full/VALIDATION.md`.
+
+### Remaining for full 8.2.2 parity
+
+1. **Exact Dart source** is not recoverable from AOT `libapp.so`; only
+   architecture, routes, endpoints, names and string evidence are exact.
+2. **Live endpoint migration**: `core/app_config.dart` and `HttpAuthService`
+   still point at the old 4.0.2 `/api/members/login/`, `/api/blog` and
+   `/api/app/validate_code` paths. Move them to the recovered 8.2.2
+   `/api/members/v2/*`, `/api/blog/v2` and `/api/app/v2/validate-code`.
+3. **Live exams**: `AppController` always constructs `DemoExamRepository`.
+   A live question/result repository and the v8 sync/offline Drift cache are
+   not wired yet.
+4. **Navigation**: the nine `legacy8` modules exist but are not linked from
+   `app.dart` / `HomeShell`; only `Legacy8HubScreen`/`Legacy8Router` can open
+   them.
+5. **Build verification**: no Flutter SDK here, so no `flutter pub get`,
+   `flutter analyze`, `flutter test` or APK build; no generated `android/` or
+   `ios/` folders.
+6. **External services**: FCM, Google/Apple OAuth, Play Billing, Google Pay,
+   Flutterwave, Paystack, biometrics, live chat and the real AI backend need
+   accounts/keys and server-side verification.
+7. **Simplified screens**: store checkout, marketplace create/edit, connect
+   chat, dashboard feeds, notes/videos, brochure detail and news notification
+   deep links are demo or thin adapters, not full live parity.
+8. **Content and assets**: licensed question bank, images, videos and full
+   novel text are not bundled. The API exposes revision summaries, not the
+   complete novels.
+9. **Quality**: no automated tests, golden/screenshot comparison, accessibility
+   pass, performance profiling or CI pipeline.
 
 ### Adapter-only or needs credentials (not faked)
 

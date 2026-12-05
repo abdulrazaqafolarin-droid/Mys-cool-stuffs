@@ -30,3 +30,7 @@ APP_FEATURES/reusable-app/app/src/main/assets/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
