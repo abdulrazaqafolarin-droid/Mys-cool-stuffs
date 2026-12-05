@@ -75,6 +75,52 @@ NewsModule.screen(api: api, demoMode: demo)
 `demoMode: false` calls the recovered endpoints above. The base URL comes
 from `ApiClient` / `AppConfig`, so you can point it at a proxy or mock.
 
+## Novels content
+
+The live endpoints are public and return:
+
+- **90 novel records** from `/api/classroom/novels`
+- **93 chapter revision summaries** from `/api/classroom/novels/chapters`
+
+The chapters endpoint returns every chapter in one response and ignores
+`novel_id`, so `NovelsRepository.chapters()` filters locally. The API does
+**not** contain the full published novels; the chapter records are revision
+summaries. The screen says so at the bottom of each chapter.
+
+The app bundles the catalogue at
+`assets/novels/novels_combined.json` (90 titles, 93 chapter summaries).
+`NovelsModule` uses that asset automatically in demo mode and falls back to
+the small built-in sample if the file is missing.
+
+To refresh the asset:
+
+```bash
+python tools/fetch_novels.py --out novels_export
+cp novels_export/novels_combined.json assets/novels/novels_combined.json
+```
+
+Or pass a different file explicitly:
+
+```dart
+NovelsModule.screen(
+  api: api,
+  demoMode: true,
+  assetPath: 'assets/novels/novels_combined.json',
+)
+```
+
+Add the asset to `pubspec.yaml`:
+
+```yaml
+flutter:
+  assets:
+    - assets/novels/novels_combined.json
+```
+
+`NovelsModule.screen()` and `NovelsModule.detailScreen()` both accept
+`assetPath`. The JSON format is the script's `novels_combined.json`; the raw
+API response is also accepted.
+
 ## Notes
 
 - These are **reusable implementations**, not decompiled Flutter source.

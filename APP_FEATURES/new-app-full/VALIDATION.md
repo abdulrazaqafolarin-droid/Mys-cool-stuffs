@@ -29,10 +29,16 @@
 - **legacy8 modules**: 9 reusable feature modules for news, novels, JAMB brochure,
   lesson notes, video lessons, store, marketplace, connect and dashboard. Each
   module owns its models, repository, screens and route names.
+- **Novels catalogue**: `assets/novels/novels_combined.json` contains the
+  90 public novel records and 93 chapter revision summaries fetched from
+  `/api/classroom/novels` and `/api/classroom/novels/chapters`. The chapter
+  endpoint ignores `novel_id`, so the repository filters locally.
+  `tools/fetch_novels.py` regenerates the asset; it is standard-library-only
+  and was run successfully against the live API.
 - **No secrets/assets committed**: no APK, database, question bank, images,
   payment keys, Firebase config or AI keys.
 
-Current count: **64 Dart files, ~12,200 lines** (plus the older Java app).
+Current count: **64 Dart files, ~12,550 lines** (plus the older Java app).
 
 ## What could not be run here
 

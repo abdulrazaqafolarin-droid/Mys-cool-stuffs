@@ -108,6 +108,11 @@ These are intentionally adapter points, not fake "complete" integrations:
   demo data. Connect your community/ranking endpoints.
 - **Video lessons** — replace the demo YouTube IDs with licensed videos, or use
   `video_player` for HLS/MP4.
+- **Novels** — `/api/classroom/novels` returns 90 titles and
+  `/api/classroom/novels/chapters` returns 93 revision summaries. The API does
+  not contain the full published novels. The catalogue is bundled at
+  `assets/novels/novels_combined.json` for demo/offline mode; run
+  `tools/fetch_novels.py` to refresh it.
 - **Question bank** — `DemoExamRepository` generates neutral sample questions.
   Connect the licensed SQLite bank or the recovered sync API.
 - **Offline database** — the old app's SQLite design is in

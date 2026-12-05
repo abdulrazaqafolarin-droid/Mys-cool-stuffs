@@ -129,6 +129,22 @@ Full list: `GENERATED/8.2.2-urls.txt`. Highlights:
 - `GET /api/classroom/novels`, `/novels/chapters`
 - `GET /api/classroom/brochure`
 
+### Novels API behaviour (verified live)
+
+- `GET /api/classroom/novels` is public and returns **90 titles** with
+  `id`, `title`, `description`, `subject_id`, `is_current`, `status`,
+  `image`, `updated_at` and `exam_types`.
+- `GET /api/classroom/novels/chapters` is public and returns **93 chapter
+  summaries** for 9 novels. It returns the whole set in one response and
+  ignores `novel_id`, so the client filters by `novel_id` locally.
+- Covers are served from `https://myschool.ng/storage/novels/<image>`.
+- The chapter `description` is HTML. It is a revision summary, not the full
+  published novel text. The app itself says:
+  "This is only a summary to help with revision, so candidates should ensure
+  they read and understand the entire novel before the exams."
+- `new-app-full/assets/novels/novels_combined.json` stores the catalogue and
+  summaries; `new-app-full/tools/fetch_novels.py` regenerates it.
+
 **AI**
 - `GET/POST /api/ai/councellor`
 - `POST /api/ai/councellor/chat`

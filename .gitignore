@@ -17,6 +17,8 @@ pubspec.lock
 *.sqlite
 *.sqlite3
 APP_FEATURES/EVIDENCE/
+# Full fetched novel export (HTML, covers, raw responses)
+novels_export/
 New_Questions/
 JAMB/
 By_Subject/

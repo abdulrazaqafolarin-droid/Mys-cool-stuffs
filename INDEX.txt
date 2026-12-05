@@ -108,6 +108,8 @@ Full Flutter app  : APP_FEATURES\new-app-full\   (Flutter, demo mode default)
   - legacy8\ : 9 reusable feature modules (news, novels, JAMB brochure, lesson notes,
     video lessons, store, marketplace, connect, dashboard) with models,
     repositories, screens and recovered route names
+  - novels\ : assets\novels\novels_combined.json (90 titles, 93 chapter summaries);
+    tools\fetch_novels.py regenerates it from the public API
   - exact Dart source is unavailable; this is an evidence-based reconstruction
   - external providers (FCM, OAuth, billing, AI, live chat) are adapter points
 UI kit            : APP_FEATURES\new-app-ui-kit\   (original smaller kit)
