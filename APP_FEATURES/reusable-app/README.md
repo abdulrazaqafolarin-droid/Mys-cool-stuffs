@@ -1,5 +1,7 @@
 # MySchool Reusable Android Library
 
+> Full repository guide: [`../../README.md`](../../README.md)
+
 Dependency-free Java implementation of every feature recovered from
 `MySchool  '19 PRO.apk` (`com.myschool.cbt`, version 4.0.2 / 19).
 

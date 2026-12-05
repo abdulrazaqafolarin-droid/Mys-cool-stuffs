@@ -1,5 +1,7 @@
 # MySchool reusable Flutter app
 
+> Full repository guide: [`../../README.md`](../../README.md)
+
 A runnable, reusable reconstruction of the MySchool experience that combines the
 **8.2.2 Flutter feature set** with the core screens from the older native app.
 It is built for code reuse, not for redistributing MySchool's proprietary

@@ -1,5 +1,7 @@
 # New-app UI kit (Flutter)
 
+> Full repository guide: [`../../README.md`](../../README.md)
+
 Reconstructed, reusable Flutter UI for the **MySchool 8.2.2** design recovered from the
 base APK's bundled screenshots and assets. It focuses on the **News & Updates** experience
 plus the core dashboard components, and is deliberately small:
